@@ -9,7 +9,7 @@ This wiki is a work in progress and will soon provide a detailed companion to th
 
 # Testing
 
-Before you run ReadFish we recommend that you test your setup. We provide full instructions for how to do this.
+Before you run ReadFish we recommend that you test your setup. We provide full instructions for how to do this [here](https://github.com/LooseLab/readfish/wiki/Testing#testing).
 
 # Really REALLY Important Stuff
 
