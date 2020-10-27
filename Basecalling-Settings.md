@@ -17,7 +17,7 @@ port = 5555
 With guppy version 4.0.11 the fast model gives the following performance on our GridION mk1 with 30 minutes running. Recall we are selecting chromosomes 21 and 22 from a background of long reads.
 
 ### Guppy 4.0.11 FAST model 30 minutes
-```
+<pre>
 contig  number      sum   min     max    std   mean  median    N50
   chr1    2045  8031506   220  318254  15566   3927    1476  26513
  chr10    1109  4723969   263  261207  14559   4260    1592  27313
@@ -31,9 +31,9 @@ contig  number      sum   min     max    std   mean  median    N50
  chr18     538  3873005   349  274407  24659   7199    1424  70263
  chr19     483  2625211   248  163416  16557   5435    1564  43457
   chr2    1402  8174215   220  303798  19553   5830    1526  42543
- chr20     342  2214472   225  209686  20661   6475    1456  55394
+ chr20     342  2214472   225  209686  20661   6475    1456  55394<b>
  chr21      57  1758058   347  254718  46708  30843    9409  83729
- chr22      69   851125   447   77401  15509  12335    5952  25811
+ chr22      69   851125   447   77401  15509  12335    5952  25811</b>
   chr3    2119  7585521   197  325017  14512   3580    1412  25708
   chr4    1367  8772764   211  307864  23260   6418    1605  64709
   chr5    1527  6629025   221  223762  15298   4341    1385  40421
@@ -44,14 +44,14 @@ contig  number      sum   min     max    std   mean  median    N50
   chrM      84   298104   276   16409   4132   3549    1694   9137
   chrX     941  5713488   213  320496  22251   6072    1409  65532
   chrY       5   138365  2043   87799  35701  27673   14315  87799
-```
+</pre>
 
 There are many caveats to this experiment, in particular that we are running in playback mode, which places the system under more strain.
 
 However, switching to the latest high accuracy model (in Guppy 4.0.11) gives significantly worse performance for read until:
 
 ### Guppy 4.0.11 HAC model 30 minutes
-```
+<pre>
 contig  number      sum   min     max    std   mean  median    N50
   chr1     733  8285664   220  406507  25659  11304    3180  42161
  chr10     481  4678846   267  244576  20463   9727    3683  27964
@@ -65,9 +65,9 @@ contig  number      sum   min     max    std   mean  median    N50
  chr18     263  3798711   282  248363  30222  14444    3656  53406
  chr19     265  2637241   197   92922  17029   9952    2941  43151
   chr2     620  8242404   220  303798  26675  13294    4113  43128
- chr20     197  2054304   225  120132  17918  10428    3924  36266
+ chr20     197  2054304   225  120132  17918  10428    3924  36266<b>
  chr21      62  1886326   347  254678  43852  30425   11500  77745
- chr22      76   867581   258   77474  15408  11416    4956  23706
+ chr22      76   867581   258   77474  15408  11416    4956  23706</b>
   chr3     811  7560099   192  278385  21312   9322    3227  38050
   chr4     586  8735471   211  307864  32165  14907    3635  59877
   chr5     647  6704169   221  301482  22082  10362    3133  40230
@@ -78,12 +78,12 @@ contig  number      sum   min     max    std   mean  median    N50
   chrM      53   300841   589   16444   4908   5676    3389  11734
   chrX     467  5773783   192  184122  24322  12364    3060  53785
   chrY       6   144364  2535   66157  23474  24061   19538  31673
-```
+</pre>
 
 This compares unfavourably with our previous experiments using guppy 3.4.5 which gave better performance as measured by the median read lengths:
 
 ### Guppy 3.4.5 HAC model approx 30 minutes
-```
+<pre>
 contig  number      sum   min     max    std   mean  median     N50
   chr1    1326  4187614   142  224402  14007   3158     795   48026
  chr10     804  2843010   275  248168  15930   3536     842   47764
@@ -97,9 +97,9 @@ contig  number      sum   min     max    std   mean  median     N50
  chr18     483  1525953   230  252901  14414   3159     813   40090
  chr19     664  1898289   249  171742  13181   2859     820   46271
   chr2    1474  4279420   234  222310  13090   2903     820   43618
- chr20     489  1622910   229  171322  13223   3319     887   33669
+ chr20     489  1622910   229  171322  13223   3319     887   33669<b>
  chr21      32  1221224  1053  223477  56923  38163   13238  112200
- chr22      47   724863   244  184049  28113  15423    6781   33464
+ chr22      47   724863   244  184049  28113  15423    6781   33464</b>
   chr3    1142  3554814   243  247771  15173   3113     760   62683
   chr4    1224  4402210   210  221084  15769   3597     820   66686
   chr5    1371  4495150   205  330821  16699   3279     801   65394
@@ -110,12 +110,12 @@ contig  number      sum   min     max    std   mean  median     N50
   chrM     144   216047   215   20731   2562   1500     864    1391
   chrX     868  3124552   238  192451  15594   3600     832   49047
   chrY       8    47071   510   31654  10743   5884    1382   31654    
-``` 
+</pre> 
 
 Investigation of changes made to guppy between version 3.4.5 and 4.0.11 include the introduction of a method to automatically determine scaling of read signal based on the assumption that a read begins with the adapter sequence. Whilst this assumption is true for a live run, it is not the case for a playback run. We therefore deactivated the adapter detection and tested playback on both FAST and HAC models.
 
 ### Guppy 4.0.11 FAST model 30 minutes No Adapter Scaling
-```
+<pre>
 contig  number      sum  min     max    std   mean  median     N50
   chr1    3053  7849544  207  316449  14106   2571     653   55618
  chr10    1658  4471927  154  255793  14379   2697     666   67711
@@ -129,9 +129,9 @@ contig  number      sum  min     max    std   mean  median     N50
  chr18    1323  3671357  250  270706  15743   2775     651   71862
  chr19    1174  2512558  198  218797  11756   2140     653   52515
   chr2    3243  7913548  211  302877  13731   2440     648   54667
- chr20     897  2120284  223  209421  12436   2364     665   57498
+ chr20     897  2120284  223  209421  12436   2364     665   57498<b>
  chr21      53  1600159  352  254804  50881  30192    9346   83729
- chr22      78   905753  259   77481  15722  11612    5048   23706
+ chr22      78   905753  259   77481  15722  11612    5048   23706</b>
   chr3    2907  7328374  116  307554  14944   2521     652   71390
   chr4    3011  8590821  211  318854  16496   2853     653   71679
   chr5    2650  6477399  164  293380  13622   2444     642   62821
@@ -142,10 +142,10 @@ contig  number      sum  min     max    std   mean  median     N50
   chrM     267   273714  263   12193   1498   1025     693     845
   chrX    2204  5554044  213  315880  14960   2520     654   71840
   chrY      11    51956  608   31673   9629   4723     880   31673
-```
+</pre>
 
 ### Guppy 4.0.11 HAC model 30 minutes No Adapter Scaling
-```
+<pre>
 contig  number      sum   min     max    std   mean  median    N50
   chr1    3013  7962927   197  271757   6733   2643    2299   2655
  chr10    1641  4396876   242  131971   4557   2679    2410   2698
@@ -159,9 +159,9 @@ contig  number      sum   min     max    std   mean  median    N50
  chr18    1456  3718745   313  153856   4601   2554    2312   2603
  chr19    1044  2543057   250  147737   5795   2436    2101   2482
   chr2    3323  8078612   202   98317   3159   2431    2248   2570
- chr20     771  2140444   225  165325   6099   2776    2522   2816
+ chr20     771  2140444   225  165325   6099   2776    2522   2816<b>
  chr21      55  1753684   347  254718  51230  31885    9409  84350
- chr22      72   880197   257   77474  16022  12225    5094  31103
+ chr22      72   880197   257   77474  16022  12225    5094  31103</b>
   chr3    2919  7487377   197  166069   5487   2565    2315   2658
   chr4    3217  8748614   211  258923   6589   2719    2342   2696
   chr5    2589  6745847   221  289687   6848   2606    2280   2629
@@ -172,7 +172,7 @@ contig  number      sum   min     max    std   mean  median    N50
   chrM     133   296723   283    5449    939   2231    2290   2604
   chrX    2235  5652742   192  150517   4362   2529    2313   2595
   chrY       9    47385  1144   31673   9925   5265    1967  31673
-```
+</pre>
 
 As can be seen, inactivating the adapter scaling leads to a significant reduction in the median rejected read length. The reduction in basecalling quality is minimal and so the resultant basecalls are still more than sufficient to provide an accurate mapping of the read.
 
