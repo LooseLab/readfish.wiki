@@ -14,7 +14,7 @@ host = "127.0.0.1"
 port = 5555
 ```
 
-With guppy version 4.0.11 the fast model gives the following performance on our GridION mk1 with 30 minutes running. Recall we are selecting chromosomes 21 and 22 from a background of long reads.
+With guppy version 4.0.11 the fast model gives the following performance on our GridION mk1 with 30 minutes running. Recall we are selecting chromosomes 21 and 22 from a background of long reads (all tables generated using ```readfish summary```).
 
 ### Guppy 4.0.11 FAST model 30 minutes
 <pre>
