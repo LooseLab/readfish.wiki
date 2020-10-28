@@ -92,4 +92,49 @@ multi_off = "stop_receiving"
 single_off = "stop_receiving"
 ```
 
-This toml file will reject any read which is found in the reference and matches a target. The starting toml file does not have to contain any targets, meaning that all reads will be sequenced. The sequenced reads will be mapped back to 
+This toml file will reject any read which is found in the reference and matches a target. The starting toml file does not have to contain any targets, meaning that all reads will be sequenced. The sequenced reads will be mapped back to the reference provided. Once coverage for a specific sequence in the reference has exceeded the threshold set, the sequence name is added to the toml file targets automatically and the sequence is rejected. To do this, a new toml file is created with an ```.toml_live``` extension.
+
+```
+[caller_settings]
+host = "127.0.0.1"
+port = 5555
+config_name = "dna_r9.4.1_450bps_fast"
+
+[conditions]
+reference = "<path to your reference>"
+
+[conditions.0]
+name = "Gradual Rejection"
+targets = [ "Saccharomyces_cerevisiae_V", "Listeria_monocytogenes_complete_genome",]
+control = false
+max_chunks = inf
+min_chunks = 0
+multi_on = "unblock"
+single_on = "unblock"
+no_map = "proceed"
+no_seq = "proceed"
+multi_off = "stop_receiving"
+single_off = "stop_receiving"
+```
+
+Once all sequences in the reference have been added to the toml file, it means that the average coverage depth for all sequences is at the minimum level specified in the readfish align command and the run will be stopped.
+
+readfish align will log a series of messages to the minKNOW interface during the run to inform the user about events. 
+
+These will look as follows:
+![Connection](https://github.com/LooseLab/readfish/blob/dev_documentation/examples/images/ReadFishAlignConnect.png?raw=true)
+
+ReadFish will also tell you what it is doing:
+![Init message](https://github.com/LooseLab/readfish/blob/dev_documentation/examples/images/ReadFishAlignInitMessage.png)
+
+and let you know it really is going to do stuff....:
+![ReadFish Live](https://github.com/LooseLab/readfish/blob/dev_documentation/examples/images/ReadFishAlignLiveRun.png?raw=true)
+
+Then over time readfish will tell you as it is adding targets to be rejected:
+![AddTarget](https://github.com/LooseLab/readfish/blob/dev_documentation/examples/images/ReadFishAlignAddTarget.png)
+
+Readfish will also log the proportion of reads being accepted at any given time:
+![AcceptProportions.](https://github.com/LooseLab/readfish/blob/dev_documentation/examples/images/ReadFishAlignAcceptProportion.png)
+
+Finally ReadFish will tell you when the job is done and stop the sequencing run.
+![Completed](https://github.com/LooseLab/readfish/blob/dev_documentation/examples/images/ReadFishAlignCompleted.png?raw=true)
