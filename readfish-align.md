@@ -1,4 +1,4 @@
-# readfish align
+# Purpose
 
 The purpose of readfish align is to give uniform coverage over a range of sequences present on a flowcell. As an example, we have used this to  reach 40x coverage on a mixed bacterial/eukaryotic sample available from Zymobiomics.
 
