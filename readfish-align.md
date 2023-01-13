@@ -1,3 +1,8 @@
+### Deprecation notice.
+
+Newer versions of ReadFish will be removing this functionality. It was intended as a demonstration of how this experimental approach might be applied and used Run Until features. Newer code (such as BOSS_RUNS) provides more sophisticated approaches for this type of analysis.
+
+
 # Purpose
 
 The purpose of readfish align is to give uniform coverage over a range of sequences present on a flowcell. As an example, we have used this to  reach 40x coverage on a mixed bacterial/eukaryotic sample available from Zymobiomics.
